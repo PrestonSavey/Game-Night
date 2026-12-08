@@ -20,10 +20,10 @@ public abstract record BluffAction
         switch (type.GetString())
         {
             case "lie":
-                return Text(payload, "text") is { } lie ? new Submit(lie) : null;
+                return ReadText(payload, "text") is { } lie ? new Submit(lie) : null;
 
             case "vote":
-                return Text(payload, "option") is { } option ? new Vote(option) : null;
+                return ReadText(payload, "option") is { } option ? new Vote(option) : null;
 
             case "continue":
                 return new Continue();
@@ -33,7 +33,7 @@ public abstract record BluffAction
         }
     }
 
-    private static string? Text(JsonElement payload, string name)
+    private static string? ReadText(JsonElement payload, string name)
     {
         if (!payload.TryGetProperty(name, out var value)) return null;
         if (value.ValueKind != JsonValueKind.String) return null;
